@@ -8,9 +8,20 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 	<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
-	<!-- Folder the site lives in. Keeps files loading on clean URLs like /portfolio/contact.
-	     If you move the site to the root of a domain, change this to "/". -->
-	<base href="/portfolio/" />
+	<!-- Work out the folder the site lives in, so files still load on clean URLs like /contact.
+	     Works at a domain root (Vercel: "/") and in a sub-folder (local Apache: "/portfolio/"). -->
+	<script>
+		(function () {
+			var sections = ["home", "about", "experience", "services", "skills", "education", "contact"];
+			var parts = location.pathname.replace(/\/+$/, "").split("/");
+			var last = parts[parts.length - 1];
+			// "/portfolio/contact" -> "/portfolio/"   "/contact" -> "/"   "/portfolio/" -> "/portfolio/"
+			if (sections.indexOf(last) !== -1 || location.pathname.slice(-1) !== "/") parts.pop();
+			var base = document.createElement("base");
+			base.href = parts.join("/") + "/";
+			document.head.appendChild(base);
+		})();
+	</script>
 	<script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";</script>
 	<link rel="stylesheet" href="styles.css" />
 

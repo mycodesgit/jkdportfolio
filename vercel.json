@@ -1,0 +1,7 @@
+{
+	"cleanUrls": false,
+	"rewrites": [
+		{ "source": "/:section(home|about|experience|services|skills|education|contact)", "destination": "/index.html" },
+		{ "source": "/:section(home|about|experience|services|skills|education|contact)/", "destination": "/index.html" }
+	]
+}
