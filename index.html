@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+	<title>Joshua Kyle L. Dalmacio</title>
+	<meta name="description" content="Portfolio of Joshua Kyle L. Dalmacio, web developer and system administrator at the Central Philippines State University MIS Office." />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+	<!-- Folder the site lives in. Keeps files loading on clean URLs like /portfolio/contact.
+	     If you move the site to the root of a domain, change this to "/". -->
+	<base href="/portfolio/" />
+	<script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";</script>
+	<link rel="stylesheet" href="styles.css" />
+
+	<!-- No build step: npm packages are loaded as ES modules from esm.sh -->
+	<script type="importmap">
+	{
+		"imports": {
+			"react": "https://esm.sh/react@18.3.1",
+			"react/": "https://esm.sh/react@18.3.1/",
+			"react-dom": "https://esm.sh/react-dom@18.3.1",
+			"react-dom/": "https://esm.sh/react-dom@18.3.1/",
+			"three": "https://esm.sh/three@0.160.0",
+			"@react-three/fiber": "https://esm.sh/@react-three/fiber@8.17.10?external=react,react-dom,three",
+			"@react-three/rapier": "https://esm.sh/@react-three/rapier@1.4.0?external=react,react-dom,three,@react-three/fiber"
+		}
+	}
+	</script>
+</head>
+<body>
+	<div id="root"></div>
+
+	<!-- Babel compiles the JSX in the browser -->
+	<script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
+	<script type="text/babel" src="data.jsx"></script>
+	<script type="text/babel" data-type="module" data-presets="react" src="app.jsx"></script>
+</body>
+</html>
